@@ -115,6 +115,10 @@ export class Discourse extends Container<Env> {
         : {}),
       // --- our own plumbing (NOT DISCOURSE_*, so Discourse's S3 config stays in the DB
       //     and a migrated forum keeps its existing uploads bucket) ---
+      // R2 rejects the extra CRC checksum newer AWS SDKs add to every upload ("You can only
+      // specify one non-default checksum at a time"). Only send them when an operation needs one.
+      AWS_REQUEST_CHECKSUM_CALCULATION: "WHEN_REQUIRED",
+      AWS_RESPONSE_CHECKSUM_VALIDATION: "WHEN_REQUIRED",
       CF_R2_ACCESS_KEY_ID: env.R2_ACCESS_KEY_ID ?? "",
       CF_R2_SECRET_ACCESS_KEY: env.R2_SECRET_ACCESS_KEY ?? "",
       CF_R2_ENDPOINT: env.CF_R2_ENDPOINT,
