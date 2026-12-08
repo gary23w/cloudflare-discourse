@@ -20,6 +20,17 @@ for (const b of [vars.CF_R2_UPLOADS_BUCKET, vars.CF_R2_BACKUPS_BUCKET]) {
   }
 }
 
+// Browsers load images from the uploads bucket's public URL (the S3 endpoint rejects anonymous
+// reads). Turn on its r2.dev URL and record it, unless a URL (e.g. a custom domain) is already set.
+if (!vars.CF_R2_UPLOADS_PUBLIC_URL) {
+  console.log("\n== public URL for uploads ==");
+  try { wrangler(["r2", "bucket", "dev-url", "enable", vars.CF_R2_UPLOADS_BUCKET, "-y"]); } catch {}
+  const pub = wranglerOut(["r2", "bucket", "dev-url", "get", vars.CF_R2_UPLOADS_BUCKET]).match(/https:\/\/pub-[a-z0-9]+\.r2\.dev/)?.[0];
+  if (!pub) die("could not read the uploads bucket's r2.dev URL; set CF_R2_UPLOADS_PUBLIC_URL in wrangler.jsonc by hand");
+  writeFileSync("wrangler.jsonc", readFileSync("wrangler.jsonc", "utf8").replace('"CF_R2_UPLOADS_PUBLIC_URL": ""', `"CF_R2_UPLOADS_PUBLIC_URL": "${pub}"`));
+  console.log(`  CF_R2_UPLOADS_PUBLIC_URL = ${pub}`);
+}
+
 console.log("\n== uploading boot bundle to R2 ==");
 bundle();
 wrangler(["r2", "object", "put", `${vars.CF_R2_BACKUPS_BUCKET}/bootstrap/bundle.tar.gz`, "--file", "bundle.tar.gz", "--remote"]);

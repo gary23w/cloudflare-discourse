@@ -8,6 +8,9 @@ interface Env {
   CF_R2_ENDPOINT: string;
   CF_R2_UPLOADS_BUCKET: string;
   CF_R2_BACKUPS_BUCKET: string;
+  // Public URL of the uploads bucket (its r2.dev URL or a custom domain). Browsers load
+  // images from here, because the S3 endpoint rejects anonymous reads.
+  CF_R2_UPLOADS_PUBLIC_URL?: string;
   CF_PLUGINS: string;
   // Space-separated plugin directory names to delete from the stock image at boot.
   // Fewer plugins means a much cheaper asset compile on small instance types.
@@ -120,6 +123,7 @@ export class Discourse extends Container<Env> {
       CF_R2_ENDPOINT: env.CF_R2_ENDPOINT,
       CF_R2_UPLOADS_BUCKET: env.CF_R2_UPLOADS_BUCKET,
       CF_R2_BACKUPS_BUCKET: env.CF_R2_BACKUPS_BUCKET,
+      CF_R2_UPLOADS_PUBLIC_URL: env.CF_R2_UPLOADS_PUBLIC_URL ?? "",
       CF_PLUGINS: env.CF_PLUGINS ?? "",
       CF_REMOVE_PLUGINS: env.CF_REMOVE_PLUGINS ?? "",
       // Forwarded only when set so cf-migrate-seed's own default (1000) stays the
