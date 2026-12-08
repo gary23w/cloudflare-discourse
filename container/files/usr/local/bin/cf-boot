@@ -25,7 +25,7 @@ mkdir -p /root/.config/rclone
 [ -f /root/.config/rclone/rclone.conf ] || : > /root/.config/rclone/rclone.conf
 
 # redis under runit: foreground, data on /shared
-sed -i -e 's/^daemonize yes/daemonize no/' -e 's/^pidfile/# pidfile/' -e 's|^dir .*|dir /shared/redis_data|' /etc/redis/redis.conf
+sed -i -e 's/^daemonize yes/daemonize no/' -e 's/^pidfile/# pidfile/' -e 's|^dir .*|dir /shared/redis_data|' -e 's|^logfile .*|logfile ""|' /etc/redis/redis.conf
 
 # nginx: the same surgery discourse_docker performs at bootstrap
 if [ ! -f /etc/nginx/conf.d/discourse.conf ]; then
