@@ -48,6 +48,9 @@
     "CF_R2_ENDPOINT": "https://REPLACE-ACCOUNT-ID.r2.cloudflarestorage.com",
     "CF_R2_UPLOADS_BUCKET": "discourse-uploads",
     "CF_R2_BACKUPS_BUCKET": "discourse-backups",
+    // Public URL for the uploads bucket (r2.dev or a custom domain). bootstrap fills in
+    // the r2.dev URL when this is empty.
+    "CF_R2_UPLOADS_PUBLIC_URL": "",
     // Plugins are cloned fresh on every boot, so they update with the forum.
     // Add your own git URLs, space separated.
     "CF_PLUGINS": "",
