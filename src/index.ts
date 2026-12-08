@@ -71,7 +71,7 @@ export class Discourse extends Container<Env> {
     super(ctx, env);
     const smtpOn = Boolean(env.DISCOURSE_SMTP_PASSWORD);
     this.envVars = {
-      // --- Discourse global settings (become discourse.conf at boot) ---
+      // --- Discourse global settings (read by Discourse from DISCOURSE_* env vars) ---
       DISCOURSE_HOSTNAME: env.DISCOURSE_HOSTNAME,
       DISCOURSE_DEVELOPER_EMAILS: env.DISCOURSE_ADMIN_EMAIL ?? "",
       RAILS_ENV: "production",

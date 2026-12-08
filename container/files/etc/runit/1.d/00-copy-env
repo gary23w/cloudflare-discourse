@@ -1,4 +1,5 @@
 #!/bin/bash
-# identical mechanism to discourse_docker: materialize DISCOURSE_* env into discourse.conf
-conf=/var/www/discourse/config/discourse.conf
-/usr/local/bin/ruby -e 'ENV.each{|k,v| puts "#{$1.downcase} = '\''#{v}'\''" if k =~ /^DISCOURSE_(.*)/}' | install -m 600 -o discourse /dev/stdin ${conf}
+# Discourse reads its DISCOURSE_* settings straight from the environment (the container
+# gets them from the Worker). Current Discourse refuses to boot if config/discourse.conf
+# exists ("discourse.conf is not supported"), so make sure there is none.
+rm -f /var/www/discourse/config/discourse.conf
